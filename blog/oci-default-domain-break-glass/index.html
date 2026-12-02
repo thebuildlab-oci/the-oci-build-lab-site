@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-NZ"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before you add people to OCI, create a workforce domain | The Build Lab NZ</title>
+<meta name="description" content="Give staff their own OCI sign-in and keep a tested way back into the tenancy if corporate single sign-on fails."><link rel="canonical" href="https://www.thebuildlab.dev/blog/oci-default-domain-break-glass/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="The Build Lab NZ">
+<meta property="og:title" content="Before you add people to OCI, create a workforce domain"><meta property="og:description" content="Give staff their own OCI sign-in and keep a tested way back into the tenancy if corporate single sign-on fails.">
+<meta property="og:url" content="https://www.thebuildlab.dev/blog/oci-default-domain-break-glass/"><meta property="og:image" content="https://www.thebuildlab.dev/blog/oci-default-domain-break-glass/cover.jpg">
+<meta property="og:image:alt" content="Two OCI sign-in routes. Workforce for daily access and Default for emergencies."><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/blog/blog.css">
+</head><body><header class="site-header"><a class="brand" href="/"><img src="/theBuildLabs_Logo.png" alt=""><span>The Build Lab NZ</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/blog/" >Blog</a></nav></header>
+
+<main class="reading"><article>
+<a class="back" href="/blog/">← Blog</a>
+<h1>Before you add people to OCI, create a workforce domain</h1>
+<p class="byline">Maneesh Hari Disawal · <time datetime="2026-12-02">2 December 2026</time></p>
+<p class="lead">If your corporate sign-in stopped working this afternoon, who could still get into your OCI tenancy to fix it?</p>
+<p>On day one, OCI gives you a Default identity domain and an initial tenancy administrator. It’s tempting to sign in and add your colleagues there. I use that first sign-in to create a separate domain for the people who will run the tenancy. Once onboarding is complete, I reserve Default for emergency access.</p>
+<figure><video controls playsinline preload="none" poster="cover.jpg" aria-label="Ten-second visual showing the workforce and emergency sign-in routes" width="1280" height="720" src="two-sign-ins.mp4"></video><figcaption>Staff use Workforce day to day. A local administrator can use Default if corporate sign-in fails.</figcaption></figure>
+<h2>Give your team a daily sign-in</h2>
+<p>In the OCI Console, open <strong>Identity &amp; Security → Domains → Create domain</strong>. Give it a name your team will recognise, such as <strong>Workforce</strong>. Add your staff there or connect your corporate identity provider for single sign-on. Put people into groups and give each group the OCI permissions it needs. For example, the team managing development VMs can have access scoped to the development compartment.</p>
+<h2>Keep a way back in</h2>
+<p>Keep a local tenancy administrator in Default for break-glass use. Protect it with MFA that authorised responders can retrieve during an outage. Store the sign-in instructions and recovery material somewhere they can reach even when corporate single sign-on is down.</p>
+<p>While your original admin session is still open, use a private browser window to test both routes. Can a colleague sign into Workforce and do their normal job? Can the emergency administrator select Default, sign in locally, complete MFA and reach the settings needed for recovery? Record who tested it and when. Repeat after changes to federation or sign-in policies.</p>
+<p>Already using Default for day-to-day work? Move one team first and verify its access before removing any existing permissions.</p>
+<aside><strong>From the talk</strong><p>I covered this pattern in <cite>Secure More, Spend Smarter: An OCI Build Lab for Security, Logging &amp; Audit</cite> at Tūtahi: NZOUG 2026 in Auckland. <a href="https://www.nzoug.org/conference">NZOUG conference and speakers</a></p></aside>
+<p class="references">Oracle documentation · <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/domains/the_default_domain.htm">The Default identity domain</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/domains/multiple-domains.htm">Using multiple domains</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/domains/implicitManagedAccess-defaultdomain.htm">Emergency access conditions</a></p>
+</article></main>
+<footer><a href="/">The Build Lab NZ</a><span>Build real products. Run them responsibly.</span></footer></body></html>
