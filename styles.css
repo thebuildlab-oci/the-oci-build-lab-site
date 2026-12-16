@@ -1,13 +1,23 @@
 :root { --ink:#101723; --panel:#172131; --red:#d81e24; --blue:#1179e8; --paper:#f7f8fa; --muted:#aab5c4; }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; scroll-padding-top:100px; }
 body { margin:0; color:var(--paper); background:var(--ink); font-family:Manrope,Arial,sans-serif; }
 a { color:inherit; text-decoration:none; }
 button, input { font:inherit; }
 [hidden] { display:none !important; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #7fc0ff; outline-offset:5px; }
 .site-header, main, footer { width:min(1180px, calc(100% - 40px)); margin:auto; }
-.site-header { height:88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.12); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
 .brand { display:inline-flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.03em; }
 .brand img { width:32px; height:32px; object-fit:contain; }.brand span { white-space:nowrap; }
 nav { display:flex; gap:27px; color:#c6cfda; font-size:.9rem; font-weight:700; } nav a:hover { color:#fff; }
@@ -49,4 +59,34 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:20
 .footer-social { flex-wrap:wrap; gap:18px; font-size:.8rem; }
 @media (max-width:1000px) { .social-grid { grid-template-columns:1fr; } .social-card { min-height:90px; } }
 @media (max-width:760px) { .community { padding:65px 0; } .share-panel { padding:22px; } .share-actions { width:100%; } .share-button { flex:1 1 145px; } }
+@media (max-width: 820px) {
+  html:has(.home) { scroll-padding-top: 136px; }
+}
+@media (max-width: 400px) {
+  html:has(.home) { scroll-padding-top: 164px; }
+  .site-header { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 8px; }
+}
+
+/* A plain sticky header also works in browsers without scroll timelines. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      animation: compact-header linear both;
+      animation-timeline: scroll(root);
+      animation-range: 75vh 100vh;
+    }
+    @media (max-width: 820px) {
+      .home .site-header { animation-name: compact-mobile-header; }
+    }
+    @media (max-width: 400px) {
+      body:not(.home) .site-header { animation-name: none; }
+    }
+  }
+}
+@keyframes compact-header {
+  to { height: 68px; }
+}
+@keyframes compact-mobile-header {
+  to { padding-block: 6px; row-gap: 6px; }
+}
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
