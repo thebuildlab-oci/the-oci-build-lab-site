@@ -3,6 +3,12 @@
   height: 52px;
 }
 .home .site-header .brand { font-size: 1.16rem; }
+.home .site-header nav a[aria-current="location"] {
+  color: #7fc0ff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
 .home .hero {
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   gap: 24px;
