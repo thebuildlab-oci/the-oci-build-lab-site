@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NZ">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The OCI Build Lab — practical OCI builds, security baselines, and free-tier-aware cloud engineering.">
-    <title>The OCI Build Lab — Build real products. Run them responsibly.</title>
+    <meta name="description" content="Practical cloud architecture and AI guidance for New Zealand, Fiji and Papua New Guinea. Explore OCI labs, multicloud decisions and working examples.">
+    <title>The Build Lab NZ | Cloud and AI for New Zealand and the Pacific</title>
     <link rel="canonical" href="https://www.thebuildlab.dev/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="The OCI Build Lab">
-    <meta property="og:title" content="Build real products. Run them responsibly.">
-    <meta property="og:description" content="Practical OCI guides, cost-aware builds and open-source projects. Follow The Build Lab and help shape what we build next.">
+    <meta property="og:site_name" content="The Build Lab NZ">
+    <meta property="og:title" content="The Build Lab NZ | Cloud and AI for New Zealand and the Pacific">
+    <meta property="og:description" content="Practical cloud architecture and AI guidance for New Zealand, Fiji and Papua New Guinea. Explore OCI labs, multicloud decisions and working examples.">
     <meta property="og:url" content="https://www.thebuildlab.dev/">
-    <meta property="og:image" content="https://www.thebuildlab.dev/theBuildLabs_Logo.png">
+    <meta property="og:image" content="https://www.thebuildlab.dev/build-lab-nz.png">
     <meta property="og:image:alt" content="The Build Lab red, blue and charcoal geometric logo">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@TheBuildLabOCI">
-    <meta name="twitter:title" content="The OCI Build Lab">
-    <meta name="twitter:description" content="Build real products. Run them responsibly. Practical OCI guides, cost-aware builds and reusable code.">
-    <meta name="twitter:image" content="https://www.thebuildlab.dev/theBuildLabs_Logo.png">
+    <meta name="twitter:title" content="The Build Lab NZ | Cloud and AI for New Zealand and the Pacific">
+    <meta name="twitter:description" content="Practical cloud architecture and AI guidance for New Zealand, Fiji and Papua New Guinea. Explore OCI labs, multicloud decisions and working examples.">
+    <meta name="twitter:image" content="https://www.thebuildlab.dev/build-lab-nz.png">
     <meta name="twitter:image:alt" content="The Build Lab red, blue and charcoal geometric logo">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,18 +25,18 @@
     <link rel="stylesheet" href="styles.css">
     <script src="social.js" defer></script>
   </head>
-  <body>
+  <body class="home">
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="The OCI Build Lab home">
-        <img src="https://github.com/thebuildlab-oci.png?size=256" alt="The OCI Build Lab logo">
-        <span>The OCI Build Lab</span>
+      <a class="brand" href="#top" aria-label="The Build Lab NZ home">
+        <img src="/build-lab-nz.png" alt="">
+        <span>The Build Lab NZ</span>
       </a>
       <nav aria-label="Primary navigation">
+        <a href="#principles">Expertise</a>
+        <a href="#series">OCI labs</a>
         <a href="/blog/">Blog</a>
-        <a href="#series">Series</a>
-        <a href="#principles">Principles</a>
         <a href="#community">Community</a>
-        <a href="https://github.com/thebuildlab-oci/oci-free-tier-labs">Labs</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -44,47 +44,66 @@
       <section class="hero">
         <div class="grid-glow" aria-hidden="true"></div>
         <div class="hero-copy">
-          <p class="eyebrow">PRACTICAL CLOUD ENGINEERING</p>
+          <p class="eyebrow">CLOUD &amp; AI · NEW ZEALAND AND THE PACIFIC</p>
           <h1>Build real products.<br><em>Run them responsibly.</em></h1>
-          <p class="intro">Straightforward OCI builds for people who want to learn by shipping: secure foundations, repeatable infrastructure, and free-tier-aware choices.</p>
+          <p class="intro">The Build Lab NZ helps teams in New Zealand, Fiji and Papua New Guinea design, build and run cloud and AI systems. We specialise in Oracle Cloud Infrastructure (OCI) and share independent guidance on working across clouds.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://github.com/thebuildlab-oci/oci-free-tier-labs">Explore the labs <span>→</span></a>
-            <a class="button button-quiet" href="/blog/">Read the blog</a>
+            <a class="button button-primary" href="#contact">Talk to a cloud architect <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#series">Explore the OCI labs</a>
           </div>
         </div>
-        <aside class="build-card" aria-label="Build lab starter stack">
-          <div class="card-label"><span></span> LAB STACK</div>
-          <div class="stack-item"><b>01</b><span>Secure OCI tenancy</span></div>
-          <div class="stack-item"><b>02</b><span>Terraform foundations</span></div>
-          <div class="stack-item"><b>03</b><span>Deploy a useful product</span></div>
-          <div class="stack-item"><b>04</b><span>Observe, audit, clean up</span></div>
-          <p>Designed to stay within free-tier limits where possible.</p>
-        </aside>
+        <img class="hero-logo" src="/build-lab-nz.png" width="1254" height="1254" alt="">
       </section>
 
       <section class="statement" id="principles">
-        <p class="eyebrow">THE APPROACH</p>
-        <h2>Clear enough to follow.<br>Solid enough to reuse.</h2>
+        <p class="eyebrow">ARCHITECTURE IN PRACTICE</p>
+        <h2>What will it take to run?</h2>
         <div class="principle-grid">
-          <article><span class="number">01</span><h3>Build in public</h3><p>Every guide is paired with working source code and a plain-English explanation.</p></article>
-          <article><span class="number">02</span><h3>Secure by default</h3><p>Identity, networking, logging and sensible guardrails are part of the first build—not an afterthought.</p></article>
-          <article><span class="number">03</span><h3>Respect the bill</h3><p>Free-tier limits, teardown steps and cost visibility are included in the practical workflow.</p></article>
+          <article>
+            <h3>Choosing a cloud</h3>
+            <p>Where should a workload live? When comparing OCI, AWS, Azure and Google Cloud, start with where the data sits, how much it costs to move and who can support the service.</p>
+          </article>
+          <article>
+            <h3>Putting AI to work</h3>
+            <p>Take an agent that flags unusual invoices. Which records can it read? Who approves a payment? We explore how to test accuracy, limit access and keep an audit trail.</p>
+          </article>
+          <article>
+            <h3>Operating across the Pacific</h3>
+            <p>If a branch loses its connection, can staff keep working? We look at local access, data residency, recovery and the monthly cost of keeping a backup ready.</p>
+          </article>
         </div>
       </section>
 
       <section class="series" id="series">
-        <div class="section-heading"><div><p class="eyebrow">START HERE</p><h2>Build series</h2></div><p>Long-form videos, short explainers, posts, and repos that fit together.</p></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HANDS-ON GUIDES</p>
+            <h2>The OCI Build Lab</h2>
+          </div>
+          <p>Try a change in a test tenancy. Check how it behaves, what it costs and how to undo it.</p>
+        </div>
         <div class="series-grid">
-          <article class="series-card featured"><span class="tag">FOUNDATION</span><h3>OCI Free Tier Build Lab</h3><p>Set up an isolated, cost-aware environment and ship your first secure workload.</p><span class="arrow">01&nbsp; →</span></article>
-          <article class="series-card"><span class="tag">SECURITY + OPS</span><h3>Included OCI controls</h3><p>Cloud Guard, Vulnerability Scanning, Audit, Logging and practical follow-through.</p><span class="arrow">02&nbsp; →</span></article>
-          <article class="series-card"><span class="tag">SELF-HOSTING</span><h3>Open-source, operated well</h3><p>Deploy useful tools while keeping access, updates and recovery in view.</p><span class="arrow">03&nbsp; →</span></article>
+          <a class="series-card" href="/blog/oci-reserved-public-ip-web-server/">
+            <img loading="lazy" src="/blog/oci-reserved-public-ip-web-server/cover.jpg" alt="Replace the web server. Keep its public IP.">
+            <p>Move a reserved IPv4 address to a new OCI server while keeping the DNS record and your partner’s firewall rule.</p>
+            <span class="arrow">Read the networking guide →</span>
+          </a>
+          <a class="series-card" href="/blog/oci-default-domain-break-glass/">
+            <img loading="lazy" src="/blog/oci-default-domain-break-glass/cover.jpg" alt="Separate workforce sign-in from emergency access in OCI">
+            <p>Set up a workforce identity domain and test how an administrator can get back in if corporate sign-in fails.</p>
+            <span class="arrow">Read the identity guide →</span>
+          </a>
+        </div>
+        <div class="actions">
+          <a class="button button-quiet" href="https://github.com/thebuildlab-oci/oci-free-tier-labs">OCI Free Tier labs on GitHub ↗</a>
+          <a class="button button-quiet" href="/blog/">Browse the blog →</a>
         </div>
       </section>
 
       <section class="community" id="community" aria-labelledby="community-title">
         <div class="section-heading">
           <div><p class="eyebrow">BUILD WITH US</p><h2 id="community-title">Follow the lab.<br>Shape the next build.</h2></div>
-          <p>Videos, guides and reusable code are coming soon. Have a question or a topic in mind? Tell us on X or LinkedIn.</p>
+          <p>Share a problem from your team, suggest a lab or tell us what happened when you tried a guide.</p>
         </div>
         <div class="social-grid">
           <a class="social-card" href="https://x.com/TheBuildLabOCI" target="_blank" rel="noopener noreferrer" aria-label="Follow The Build Lab on X (opens in a new tab)">
@@ -93,14 +112,14 @@
           <a class="social-card" href="https://www.linkedin.com/company/the-build-lab-nz/" target="_blank" rel="noopener noreferrer" aria-label="Follow The Build Lab NZ on LinkedIn (opens in a new tab)">
             <span class="social-mark social-mark-linkedin" aria-hidden="true">in</span><span><strong>Follow on LinkedIn</strong><small>The Build Lab NZ</small></span><span class="social-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="social-card" href="https://github.com/thebuildlab-oci" target="_blank" rel="noopener noreferrer" aria-label="Explore The OCI Build Lab on GitHub (opens in a new tab)">
+          <a class="social-card" href="https://github.com/thebuildlab-oci" target="_blank" rel="noopener noreferrer" aria-label="Explore The Build Lab NZ on GitHub (opens in a new tab)">
             <span class="social-mark social-mark-code" aria-hidden="true">&lt;/&gt;</span><span><strong>Explore the code</strong><small>GitHub · thebuildlab-oci</small></span><span class="social-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
         <div class="share-panel">
           <div><h3>Know another curious builder?</h3><p>Share the lab with them.</p></div>
           <div class="share-actions" role="group" aria-label="Share this website">
-            <a class="share-button" href="https://x.com/intent/tweet?text=Build%20real%20products.%20Run%20them%20responsibly.%20Explore%20The%20OCI%20Build%20Lab.&amp;url=https%3A%2F%2Fwww.thebuildlab.dev%2F&amp;via=TheBuildLabOCI" target="_blank" rel="noopener noreferrer" aria-label="Share the website on X (opens in a new tab)">Share on X ↗</a>
+            <a class="share-button" href="https://x.com/intent/tweet?text=Build%20real%20products.%20Run%20them%20responsibly.%20Explore%20The%20Build%20Lab%20NZ.&amp;url=https%3A%2F%2Fwww.thebuildlab.dev%2F&amp;via=TheBuildLabOCI" target="_blank" rel="noopener noreferrer" aria-label="Share the website on X (opens in a new tab)">Share on X ↗</a>
             <a class="share-button" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.thebuildlab.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="Share the website on LinkedIn (opens in a new tab)">Share on LinkedIn ↗</a>
             <button class="share-button" id="copy-link" type="button" hidden>Copy link</button>
           </div>
@@ -113,20 +132,23 @@
         </div>
       </section>
 
-      <section class="cta">
-        <p class="eyebrow">MAKE THE NEXT BUILD REPEATABLE</p>
-        <h2>Start with the code.</h2>
-        <a class="button button-primary" href="https://github.com/thebuildlab-oci/oci-free-tier-labs">Visit the GitHub lab <span>→</span></a>
+      <section class="cta" id="contact">
+        <p class="eyebrow">ASK A CLOUD ARCHITECT</p>
+        <h2>What are you working on?</h2>
+        <p class="contact-copy">I’m Maneesh Hari Disawal, a cloud architect at Oracle and the person behind The Build Lab NZ. If you’re planning a migration, testing an AI idea or trying to understand your cloud bill, send me the decision you’re weighing up. I’m happy to talk it through.</p>
+        <a class="button button-primary" href="https://www.linkedin.com/in/maneeshhari/">Connect with Maneesh on LinkedIn ↗</a>
       </section>
     </main>
 
     <footer>
-      <a class="brand" href="#top"><img src="https://github.com/thebuildlab-oci.png?size=256" alt=""><span>The OCI Build Lab</span></a>
-      <p>Independent educational content; not affiliated with or endorsed by Oracle.</p>
+      <a class="brand" href="#top"><img src="/build-lab-nz.png" alt=""><span>The Build Lab NZ</span></a>
+      <p>The Build Lab NZ is independent. Views are our own and do not represent Oracle.</p>
       <nav class="footer-social" aria-label="Social profiles">
         <a href="https://x.com/TheBuildLabOCI">X ↗</a>
         <a href="https://www.linkedin.com/company/the-build-lab-nz/">LinkedIn ↗</a>
         <a href="https://github.com/thebuildlab-oci">GitHub ↗</a>
+        <a href="https://www.instagram.com/thebuildlabnz/">Instagram ↗</a>
+        <a href="https://www.facebook.com/61596471745776/">Facebook ↗</a>
       </nav>
     </footer>
   </body>
