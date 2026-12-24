@@ -1,0 +1,78 @@
+name: Build preview sites
+on:
+  push:
+    branches: [dev, test]
+permissions: {}
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.repository == 'thebuildlab-oci/the-oci-build-lab-site' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    outputs:
+      digest: ${{ steps.site.outputs.digest }}
+    steps:
+      - name: Build static site and check preview headers
+        id: site
+        shell: python
+        run: |
+          import hashlib, io, json, os, re, stat, urllib.request, zipfile
+
+          REPO = 'thebuildlab-oci/the-oci-build-lab-site'
+
+          def release(branch, sha):
+              if branch not in ('dev', 'test') or not re.fullmatch('[0-9a-f]{40}', sha):
+                  raise ValueError('Unexpected preview ref')
+              url = 'https://codeload.github.com/' + REPO + '/zip/' + sha
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  archive = zipfile.ZipFile(io.BytesIO(response.read(33554433)))
+              if sum(i.file_size for i in archive.infolist()) > 67108864:
+                  raise ValueError('Preview exceeds size limit')
+              site = ('https://' + branch + '.thebuildlab.dev').encode()
+              colour = {'dev': '#1658a0', 'test': '#9f1921'}[branch]
+              badge = ('<small data-preview="' + branch + '" style="padding:3px 6px;border-radius:4px;'
+                       'font:700 11px/1.3 monospace;letter-spacing:.06em;color:white;background:'
+                       + colour + '">' + branch.upper() + '</small>')
+              files = {}
+              for item in archive.infolist():
+                  if item.is_dir():
+                      continue
+                  name = item.filename.partition('/')[2]
+                  if name.startswith('.github/') or name in ('CNAME', 'README.md', 'LICENSE', '.gitignore'):
+                      continue
+                  if (not re.fullmatch(r'(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:html|css|js|png|jpe?g|mp4|webp|ico|woff2?)', name)
+                          or name in files or stat.S_ISLNK(item.external_attr >> 16)
+                          or name.lower().startswith(('planning/', 'ords/'))):
+                      raise ValueError('Unsupported site entry: ' + name)
+                  data = archive.read(item)
+                  if name.endswith(('.html', '.css', '.js')):
+                      data = data.replace(b'https://www.thebuildlab.dev', site).replace(b'https://thebuildlab.dev/', site + b'/')
+                  if name.endswith('.html'):
+                      text = data.decode('utf-8')
+                      brand = '<span>The Build Lab NZ</span>'
+                      head, sep, rest = text.partition('</header>')
+                      if not sep or head.count(brand) != 1 or 'data-preview=' in text:
+                          raise ValueError('Expected one unlabelled brand in ' + name)
+                      data = (head.replace(brand, brand + badge) + sep + rest).encode()
+                  files[name] = data
+              for name in ('index.html', 'blog/index.html', 'header.js', 'styles.css', 'build-lab-nz.png'):
+                  if not files.get(name):
+                      raise ValueError('Missing asset: ' + name)
+              hashes = {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}
+              digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+              return files, digest
+
+          branch = os.environ['GITHUB_REF_NAME']
+          files, digest = release(branch, os.environ['GITHUB_SHA'])
+          print(branch, len(files), 'files', digest)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('digest=' + digest, file=out)
+  ready:
+    needs: build
+    name: preview-${{ github.ref_name }}-${{ needs.build.outputs.digest }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Manifest ready for the matching preview site.'
